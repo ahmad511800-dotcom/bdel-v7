@@ -142,6 +142,81 @@ table{background:#050d08;border:1px solid #94733c55;border-radius:12px;overflow:
 #realPage iframe{border:1px solid #a9813d!important;box-shadow:0 10px 30px #0009}
 @media(max-width:390px){#homeMenu{padding:18px 13px}.panel{padding:14px}.felt{border-width:4px}}
 
+
+/* ===== BIDEL LANDSCAPE ART-DIRECTED TABLE ===== */
+@media (orientation:landscape) and (min-width:650px) {
+  html,body{width:100%;height:100%;min-height:100%;overflow:hidden}
+  body{padding:0!important;background:#130b08 url('/assets/bidel-table.png') center center/cover no-repeat fixed!important}
+  body:before{display:none}
+  .wrap{width:100vw;max-width:none;height:100dvh;min-height:0;margin:0;padding:7px 12px 8px;display:flex;flex-direction:column;gap:4px}
+  header{display:none!important}
+  #game{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 205px;grid-template-rows:40px minmax(0,1fr) auto;column-gap:12px;row-gap:5px;position:relative}
+  #game.hide{display:none!important}
+  #game>.top{grid-column:1/3;grid-row:1;margin:0;min-height:0}
+  #score{display:flex;justify-content:center;gap:8px}
+  .sc{min-width:112px;max-width:170px;padding:3px 12px;background:linear-gradient(145deg,#24150feF,#090605eF);border:1px solid #d5aa57;border-radius:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;box-shadow:0 3px 12px #0009}
+  .sc b{font-size:19px;color:#f6d47f}.sc i{font-size:11px}
+  #game>.felt{grid-column:1;grid-row:2;min-height:0;height:100%;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;overflow:visible;display:flex;align-items:center;justify-content:center}
+  #game>.felt:after{display:none}
+  #tbl{width:100%;height:100%;max-width:1100px;grid-template-columns:112px minmax(0,1fr) 112px;grid-template-rows:82px minmax(0,1fr);gap:5px;align-items:center}
+  #b2{grid-column:1/4;grid-row:1;justify-self:center;min-width:210px;max-width:42%;padding:4px 14px;display:flex;align-items:center;justify-content:center;gap:9px}
+  #b1{grid-column:1;grid-row:2;align-self:center}
+  #b3{grid-column:3;grid-row:2;align-self:center}
+  .bi{background:linear-gradient(145deg,#24150feF,#090605eF);border:1px solid #d7ad60;border-radius:16px;padding:7px 5px;box-shadow:0 4px 14px #000a}
+  .bi b{display:block;color:#f5e5c4;font-size:13px}
+  .av{width:48px;height:48px;border:3px solid #e8c66d;box-shadow:0 0 0 2px #3a2410,0 4px 12px #000b;font-size:17px}
+  #b2 .av{width:40px;height:40px;margin:0}
+  .fan{justify-content:center;margin-top:5px}.fan i{width:17px;height:24px;border:1px solid #d8b15e;background:repeating-linear-gradient(45deg,#173b91 0 4px,#0b205f 4px 8px);border-radius:4px;margin-left:-9px}
+  #trick{grid-column:2;grid-row:2;align-self:center;justify-self:center;width:min(100%,620px);height:100%;max-height:360px;min-height:250px;grid-template-rows:repeat(3,1fr);background:radial-gradient(ellipse,#0002 0 45%,transparent 72%)}
+  .cd{width:76px;height:110px;border-radius:9px;background:linear-gradient(145deg,#fffef9,#eee5d3);border:1px solid #d4bd8b;box-shadow:0 7px 17px #000b,inset 0 0 0 2px #fff,inset 0 0 0 4px #d8c28e}
+  .ci{top:7px;left:8px;font-size:22px;line-height:.95;text-shadow:0 1px #fff}
+  .cc{font-size:47px;padding:18px 0 0 5px}
+  .cc.f{font-size:34px}.cc.f u{font-size:23px}
+  .cd.sm{width:94px;height:136px;border-radius:10px}
+  .sm .ci{font-size:24px;top:7px;left:9px}
+  .sm .cc{font-size:54px;padding:20px 0 0 5px}
+  .sm .cc.f{font-size:38px}.sm .cc.f u{font-size:24px}
+  #hand{grid-column:1;grid-row:3;min-height:135px;max-height:155px;margin:0;padding:7px 15px 3px;display:flex!important;flex-wrap:nowrap;align-items:flex-end;justify-content:center;overflow:visible;background:linear-gradient(180deg,#100905d9,#050302f2);border:1px solid #c99c4b;border-radius:18px 18px 8px 8px;box-shadow:0 -4px 22px #0008}
+  #hand .cd{width:76px;height:110px;margin-left:-22px;transform-origin:50% 100%;box-shadow:0 5px 13px #000b,inset 0 0 0 2px #fff,inset 0 0 0 4px #d8c28e}
+  #hand .cd:first-child{margin-left:0}
+  #hand .cd:nth-child(odd){transform:rotate(-3deg) translateY(3px)}
+  #hand .cd:nth-child(even){transform:rotate(3deg)}
+  #hand .cd.ok{transform:translateY(-13px);z-index:2}
+  #hand .cd.sel{transform:translateY(-18px);z-index:3}
+  #game>#msg{grid-column:2;grid-row:2;align-self:end;justify-self:center;margin:0 0 8px;z-index:5;min-height:0;padding:7px 12px;background:#120a08eF;border:1px solid #d2a452;color:#f4d98e}
+  #game>#chat{grid-column:2;grid-row:3;max-height:155px;min-height:0;margin:0;padding:6px 8px;background:#100906eF;border:1px solid #c89b4c;overflow:auto}
+  #chat .chat-log{max-height:50px}#chat .chat-quick{display:none}
+  #game>#endActions{grid-column:2;grid-row:3;align-self:end;justify-self:end;z-index:6;max-width:100%;padding:4px!important;margin:0!important;background:#100906eF}
+  #game>#pbtn{position:absolute;right:218px;bottom:160px;z-index:9}
+  #game>#receivedReveal{position:absolute;inset:20% 25%;z-index:10;max-height:60%;overflow:auto}
+  #game>button.sm2{position:absolute;right:8px;top:4px;z-index:8;opacity:.8}
+}
+@media (orientation:landscape) and (max-width:649px) {
+  body{padding:0!important;background:#130b08 url('/assets/bidel-table.png') center/cover no-repeat fixed!important}
+  .wrap{max-width:none;width:100vw;padding:4px 6px}
+  #game{display:grid;grid-template-columns:minmax(0,1fr) 145px;grid-template-rows:32px minmax(0,1fr) auto;gap:4px}
+  #game.hide{display:none!important}
+  #game>.top{grid-column:1/3;grid-row:1;margin:0}
+  #score{display:flex;gap:3px}.sc{flex:1;padding:2px;font-size:10px}.sc b{font-size:14px}
+  #game>.felt{grid-column:1;grid-row:2;background:transparent;border:0;box-shadow:none;padding:0;min-height:0}
+  #tbl{height:100%;grid-template-columns:64px 1fr 64px;grid-template-rows:55px 1fr}
+  #b2{grid-column:1/4;grid-row:1}.bi{padding:4px 2px}.av{width:34px;height:34px}
+  #trick{grid-column:2;grid-row:2;min-height:190px;grid-template-rows:repeat(3,1fr)}
+  .cd{width:58px;height:84px}.cd.sm{width:68px;height:98px}
+  .ci{font-size:17px}.cc{font-size:36px}.sm .ci{font-size:18px}.sm .cc{font-size:40px}
+  #hand{grid-column:1;grid-row:3;min-height:105px;max-height:120px;display:flex!important;flex-wrap:nowrap;align-items:flex-end;overflow:visible;padding:4px 7px 2px;margin:0}
+  #hand .cd{width:55px;height:80px;margin-left:-24px}.cd .ci{font-size:16px}.cd .cc{font-size:34px}
+  #game>#msg{grid-column:2;grid-row:2;align-self:end;z-index:5;margin:0 0 5px;font-size:11px;padding:4px}
+  #game>#chat{grid-column:2;grid-row:3;max-height:120px;overflow:auto;margin:0;padding:4px}
+  #chat .chat-log{max-height:35px}#chat .chat-quick{display:none}
+  #game>#endActions{grid-column:2;grid-row:3;align-self:end;justify-self:end;z-index:6;margin:0!important;padding:3px!important}
+  #game>#pbtn{position:absolute;right:150px;bottom:125px;z-index:9}
+}
+@media (orientation:portrait) {
+  body.game-active:before{display:block;content:"برای تجربه بهتر، گوشی را افقی کنید";position:fixed;inset:0;z-index:9999;background:rgba(12,5,3,.97);color:#f4d58c;display:flex;align-items:center;justify-content:center;text-align:center;font-size:22px;padding:30px}
+  body.game-active #game{visibility:hidden}
+}
+
 </style>
 </head>
 <body>
@@ -210,7 +285,7 @@ async function saveProfile(){const n=$('profileName').value.trim().slice(0,20);i
 async function loadLeaderboard(){const el=$('leaderboard');if(!el)return;el.textContent='در حال دریافت…';try{const r=await fetch(BASE+'/api/leaderboard',{cache:'no-store'}),d=await r.json();el.innerHTML=d.players.length?'<table><tr><th>رتبه</th><th>بازیکن</th><th>بازی</th><th>برد</th><th>برد٪</th></tr>'+d.players.map((p,i)=>'<tr><td>'+ (i+1)+'</td><td>'+E(p.name)+'</td><td>'+p.games+'</td><td>'+p.wins+'</td><td>'+ (p.games?(p.wins*100/p.games).toFixed(1):0)+'%</td></tr>').join('')+'</table><div class="muted">فقط بازی‌های کامل انسانی؛ بازی رباتی، توافقی و ناقص ثبت نمی‌شوند.</div>':'هنوز رتبه‌بندی‌ای ثبت نشده است.'}catch(e){el.textContent='رتبه‌بندی در دسترس نیست'}}
 let V=null,sel=[],es=null,room='',reconnectTimer=null,reconnectAttempts=0,lobbyChatTimer=null;
 function showPage(p){$('md').style.display='none';['homeMenu','onlinePage','realPage','statsPage','profilePage','leaderPage'].forEach((id,i)=>$(id).classList.toggle('hide',!(['home','online','real','stats','profile','leader'][i]===p)));if(p==='online'){loadRooms();loadGlobalLobbyChat();if(lobbyChatTimer)clearInterval(lobbyChatTimer);lobbyChatTimer=setInterval(()=>{if(!document.hidden&&!$('onlinePage').classList.contains('hide'))loadGlobalLobbyChat()},5000);$('join').classList.remove('hide');$('lobby').classList.add('hide');$('game').classList.add('hide');if(V)render()}if(p==='profile')loadProfile();if(p==='leader')loadLeaderboard()}
-async function leaveRoom(destination='online'){const oldRoom=room;try{if(oldRoom&&V)await post('/api/act',{room:oldRoom,type:'leave'})}catch(e){}if(es){es.onopen=es.onmessage=es.onerror=null;es.close();es=null}if(reconnectTimer){clearTimeout(reconnectTimer);reconnectTimer=null}V=null;sel=[];room='';$('md').style.display='none';$('lobby').classList.add('hide');$('game').classList.add('hide');$('join').classList.remove('hide');showPage(destination);if(destination==='online')loadRooms()}
+async function leaveRoom(destination='online'){const oldRoom=room;try{if(oldRoom&&V)await post('/api/act',{room:oldRoom,type:'leave'})}catch(e){}if(es){es.onopen=es.onmessage=es.onerror=null;es.close();es=null}if(reconnectTimer){clearTimeout(reconnectTimer);reconnectTimer=null}V=null;document.body.classList.remove('game-active');sel=[];room='';$('md').style.display='none';$('lobby').classList.add('hide');$('game').classList.add('hide');$('join').classList.remove('hide');showPage(destination);if(destination==='online')loadRooms()}
 function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',2600)}
 async function post(p,b){
   b.pid=pid;b.token=profileToken;const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),10000);
@@ -279,7 +354,7 @@ function render(){if(!V)return;$('join').classList.add('hide');const lob=V.phase
 function lobby(){$('lr').textContent=V.room;
   $('seats').innerHTML=V.names.map((n,i)=>n?'<div class="seat"><div class="av" style="background:'+AVC[i]+'">'+ch(n)+'</div><b>'+E(n)+'</b>'+(i===V.me?' <small>(تو)</small>':'')+(i===V.host?' 👑':'')+(!V.on[i]?' <small>⚠️ آفلاین</small>':'')+'</div>':'<div class="seat empty"><div class="av" style="background:#555">?</div>صندلی خالی (ربات)</div>').join('');
   const h=V.host===V.me;$('sbtn').style.display=h?'inline-block':'none';$('botStart').style.display=h?'inline-block':'none';$('wait').textContent=h?'می‌توانی منتظر بازیکنان بمانی یا همین حالا با ربات‌ها شروع کنی.':'منتظر شروع بازی توسط میزبان…'}
-function game(){const me=V.me,N=V.names,rel=k=>(me+k)%4,pl=V.phase==='play',L=new Set(V.legal);
+function game(){document.body.classList.add('game-active');const me=V.me,N=V.names,rel=k=>(me+k)%4,pl=V.phase==='play',L=new Set(V.legal);
   $('score').innerHTML=[0,1,2,3].map(k=>{const p=rel(k);return '<div class="sc'+(V.turn===p&&pl?' on':'')+'">'+(k?E(N[p]):'تو')+'<b>'+V.tot[p]+'</b><i>'+(V.pts[p]?'♥ '+V.pts[p]:'&nbsp;')+'</i></div>'}).join('');
   [1,2,3].forEach(k=>{const p=rel(k),el=$('b'+k);el.className='bi'+(V.turn===p&&pl?' on':'');
     el.innerHTML='<div class="av" style="background:'+AVC[k]+'">'+ch(N[p])+'</div><b>'+E(N[p])+(V.bot[p]?' 🤖':!V.on[p]?' ⚠️':'')+'</b><div class="fan">'+'<i></i>'.repeat(Math.min(V.counts[p],5))+'<em>'+V.counts[p]+'</em></div>'+
