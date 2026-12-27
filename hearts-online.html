@@ -195,6 +195,7 @@ button:active{transform:translateY(1px);filter:brightness(1.08)}
 #box input{width:100%;margin-bottom:6px;padding:8px;border-radius:10px;font:14px Vazirmatn,Tahoma}
 #box .q{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-bottom:8px}
 #ctl{display:contents}
+#gc{width:100%;max-width:320px;height:130px;flex:none;overflow:auto;text-align:right;font-size:13px;padding:8px;border:1px solid var(--gold);border-radius:14px;background:#0005}
 </style></head><body><div id="safe"><main id="stage">
 <header><span id="info"></span><button id="gear" aria-label="تنظیمات">⚙</button></header>
 <div id="table"><div class="seat" id="s0"></div><div class="seat" id="s1"></div><div class="seat" id="s2"></div><div class="seat" id="s3"></div><div id="trick"></div><button id="last">دست قبل</button></div>
@@ -203,7 +204,7 @@ button:active{transform:translateY(1px);filter:brightness(1.08)}
 <div id="home"><p>♠ <span style="color:#ff4a5e">♥</span> ♣ <span style="color:#ff4a5e">♦</span></p><h1>بیدل</h1><button class="main" id="go">شروع بازی</button><button id="opt">تنظیمات</button></div>
 <div id="fx"></div>
 <div id="pop" role="dialog" aria-modal="true"><section id="box"></section></div>
-<div id="modal"><div><b>تنظیمات</b><button id="port">نمای عمودی</button><button id="land">نمای افقی</button><b>رنگ بازی</b><span class="sw"><button data-t="red" style="--w:#a3172c" aria-label="قرمز"></button><button data-t="blue" style="--w:#1d55a0" aria-label="آبی"></button><button data-t="green" style="--w:#137a5b" aria-label="سبز"></button><button data-t="purple" style="--w:#692a94" aria-label="بنفش"></button></span><b>صدا</b><button id="bm"></button><button id="bf"></button><b>سطح ربات‌ها</b><span class="lv"><button data-l="0">آسان</button><button data-l="1">متوسط</button><button data-l="2">سخت</button></span><b>پشت کارت</b><span class="lv"><button data-k="0">ترمه</button><button data-k="1">کاشی</button><button data-k="2">انار</button></span><button id="menu">صفحه اصلی</button><button id="new">بازی جدید</button><button id="close">بستن</button></div></div>
+<div id="modal"><div><b>تنظیمات</b><button id="port">نمای عمودی</button><button id="land">نمای افقی</button><b>رنگ بازی</b><span class="sw"><button data-t="red" style="--w:#a3172c" aria-label="قرمز"></button><button data-t="blue" style="--w:#1d55a0" aria-label="آبی"></button><button data-t="green" style="--w:#137a5b" aria-label="سبز"></button><button data-t="purple" style="--w:#692a94" aria-label="بنفش"></button></span><b>صدا</b><button id="bm"></button><button id="bf"></button><b>پشت کارت</b><span class="lv"><button data-k="0">ترمه</button><button data-k="1">کاشی</button><button data-k="2">انار</button></span><button id="menu">صفحه اصلی</button><button id="new">بازی جدید</button><button id="close">بستن</button></div></div>
 </main></div>
 <script>
 (()=>{
@@ -301,8 +302,8 @@ function court(c){
  const half=`<path d="M8 166Q12 119 34 112L51 123 68 112Q91 120 94 166Z" fill="${robe}" stroke="${accent}" stroke-width="2"/><path d="M34 113l17 22 17-22-17 10Z" fill="#f3dfb3"/><path d="M41 111h20l-4 17H45Z" fill="#d8a77d"/><ellipse cx="51" cy="76" rx="21" ry="27" fill="#f1c59d" stroke="#8b5940" stroke-width="1.5"/><path d="M30 72Q27 39 52 40Q77 39 73 73Q65 57 52 58Q39 57 30 72Z" fill="#38231c"/><path d="M35 77q6-5 12 0m9 0q6-5 12 0" stroke="#4a2a21" stroke-width="2.5" fill="none"/><circle cx="43" cy="79" r="2" fill="#29201c"/><circle cx="60" cy="79" r="2" fill="#29201c"/><path d="M51 82l-2 8 4 1m-9 7q7 5 14 0" stroke="#9d5949" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M31 104Q51 117 72 104" stroke="${accent}" stroke-width="3" fill="none"/><path d="M22 145l12-13 17 9 17-9 12 13" stroke="${accent}" stroke-width="2" fill="none"/><circle cx="51" cy="143" r="6" fill="${accent}" stroke="#68451f" stroke-width="1.5"/><text x="51" y="146" text-anchor="middle" font-size="8" fill="#3a2616">${c.s}</text>${crown}${weapon}<path d="M9 8h84v164H9z" fill="none" stroke="${accent}" stroke-width="2"/><path d="M15 14h72v152H15z" fill="none" stroke="${accent}" stroke-opacity=".55" stroke-width="1"/>`;
  return `<svg viewBox="0 0 102 180" preserveAspectRatio="none" aria-hidden="true"><rect width="102" height="180" fill="#f8edcf"/><path d="M0 0h102v180H0z" fill="${ink}" opacity=".055"/><g>${half}</g><g transform="rotate(180 51 90)">${half}</g><path d="M4 90h94" stroke="${accent}" stroke-width="2"/><circle cx="51" cy="90" r="5" fill="#f8edcf" stroke="${accent}" stroke-width="2"/></svg>`
 }
-let sad=-1;
-function face(i){const frown=sad===i;const F=[['#b98544','#222','m'],['#c4532f','#2b1a10','m'],['#1f8a7a','#4a2415','f'],['#2f5fa8','#14100e','b']][i],[bg,h,t]=F;
+let looks=[],sad=-1;
+function face(i){const frown=sad===i;const F=[['#b98544','#222','m'],['#c4532f','#2b1a10','m'],['#1f8a7a','#4a2415','f'],['#2f5fa8','#14100e','b']][looks[i]??i],[bg,h,t]=F;
 return `<svg viewBox="0 0 60 60"><path fill="${bg}" d="M0 0H60V60H0z"/>${t==='f'?`<path fill="${h}" d="M12 52Q8 8 30 8Q52 8 48 52Z"/>`:''}<path fill="#26263a" d="M8 60Q10 43 30 43Q50 43 52 60Z"/><path fill="#e6ae83" d="M25 36h10v11q-5 4-10 0z"/><ellipse cx="30" cy="28" rx="13" ry="15" fill="#f2c39a"/><path fill="${h}" d="${t==='f'?'M17 27Q17 11 31 12Q44 13 43 28Q36 17 17 27Z':'M16 28Q12 9 31 9Q48 10 44 28Q41 17 33 18Q22 20 16 28Z'}"/><path stroke="${h}" stroke-width="1.6" fill="none" d="M21 24h6M33 24h6"/><path stroke="#1c120c" stroke-width="3" stroke-linecap="round" d="M24 28h.1M36 28h.1"/><path fill="none" stroke="#a84a3c" stroke-width="1.5" d="${frown?'M26 39q4-4 8 0':'M26 37q4 3 8 0'}"/>${t==='m'?`<path fill="${h}" d="M22 36q4-5 8-2 4-3 8 2-4-1-8 0-4-1-8 0"/>`:''}${t==='b'?`<path fill="${h}" opacity=".8" d="M17 30Q19 45 30 45Q41 45 43 30Q38 41 30 40Q22 41 17 30Z"/>`:''}${t==='f'?'<g fill="none" stroke="#8a6a20"><circle cx="24" cy="28" r="4.5"/><circle cx="36" cy="28" r="4.5"/><path d="M28.500 28h3"/></g>':''}</svg>`}
 function card(c,style,cls=''){const corner=`${c.r}<br>${c.s}`,mid='JQK'.includes(c.r)?court(c):c.r==='A'?`<em class="ace" style="left:50%;top:50%">${c.s}</em>`:PIP[c.r].split(' ').map(x=>{const[l,t]=x.split(',');return `<em style="left:${l}%;top:${t}%">${c.s}</em>`}).join('');
 return `<div class="card ${c.s==='♥'||c.s==='♦'?'red':''} ${cls}" style="${style}">${mid}<span>${corner}</span><span class="br">${corner}</span></div>`}
@@ -391,12 +392,12 @@ const toast=t=>{hint(t);const e=document.createElement('div');e.className='say';
 async function api(path,body){try{const r=await fetch('/api/'+path,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{});const j=await r.json();if(j.error)toast(j.error);return j}catch(e){toast('ارتباط با سرور برقرار نشد');return{error:1}}}
 const act=(type,x={})=>api('act',{room:rid,pid,token,type,...x});
 async function auth(){const r=await api('profile',{pid,name:me.n,avatar:'gold',token});if(r.token){token=r.token;LS.set('hearts_profile_token',token)}return !r.error}
-async function enter(code,bots){if(busy)return;busy=true;try{if(!await auth())return;rid=code;const j=await api('join',{room:rid,name:me.n,pid,token});if(j.error)return;LS.set('hearts_room',rid);await connect();if(bots)await act('startBots')}finally{busy=false}}
+async function enter(code,bots){if(busy)return;busy=true;try{if(!await auth())return;rid=code;const j=await api('join',{room:rid,name:me.n,pid,token,av:me.a});if(j.error)return;LS.set('hearts_room',rid);await connect();if(bots)await act('startBots')}finally{busy=false}}
 async function connect(){const t=await api('stream-ticket',{room:rid,pid,token});if(!t.ticket)return leave();es?.close();es=new EventSource('/api/stream?ticket='+t.ticket);
  es.onmessage=e=>update(JSON.parse(e.data));es.onerror=()=>{hint('اتصال قطع شد، در حال اتصال دوباره…');es.close();setTimeout(()=>rid&&connect(),2000)}}
-function leave(){es?.close();es=null;rid='';V=null;hands=null;LS.set('hearts_room','');$('pop').classList.remove('open');$('home').style.display='';lobby()}
+function leave(){es?.close();es=null;rid='';lastKey='';trick=[];lastT=[];sel=[];V=null;hands=null;LS.set('hearts_room','');$('pop').classList.remove('open');$('home').style.display='';lobby()}
 const at4=a=>[0,1,2,3].map(i=>a[(V.me+i)%4]);
-function update(v){const old=V;V=v;if(v.phase==='lobby')return waiting();
+function update(v){const old=V;V=v;looks=[0,1,2,3].map(i=>v.av?.[v.phase==='lobby'?i:(v.me+i)%4]??i);if(v.phase==='lobby')return waiting();
  $('home').style.display='none';
  const nm=at4(v.names);nm.forEach((n,i)=>names[i]=clean(n||'؟'));
  scores=at4(v.tot);rp=at4(v.pts);round=v.handNo+1;phase=v.phase==='over'||v.phase==='sum'?'done':v.phase;
@@ -406,7 +407,7 @@ function update(v){const old=V;V=v;if(v.phase==='lobby')return waiting();
  const tr=v.trick.map(t=>({p:(t.p-v.me+4)%4,c:C(t.c)}));
  if(old&&old.trick&&old.trick.length===4&&!tr.length){lastT=trick.slice();shown=0}
  if(tr.length>trick.length)flick();trick=tr;render();
- extras(old,v);
+ extras(old,v);effects(old,v);
  const key=v.gameId+v.phase+v.handNo;
  if(v.phase==='pass')hint(v.passed[v.me]?'منتظر پاس بقیه…':'سه کارت برای پاس به '+names[[1,3,2][v.dir]||0]+' انتخاب کن');
  else if(v.phase==='play')hint(turn===0?'نوبت شماست':'نوبت '+names[turn]);
@@ -414,7 +415,8 @@ function update(v){const old=V;V=v;if(v.phase==='lobby')return waiting();
  if(v.phase==='pass')deal();
  if(v.phase==='reveal'&&!v.passSeen[v.me])popup(`<h2>کارت‌هایی که گرفتی</h2><div class="got">${v.received.map(i=>card(C(i),'')).join('')}</div>`,'دیدم',()=>act('passSeen'));
  if(['sum','over','agreed'].includes(v.phase)){const host=v.host===v.me,best=Math.min(...scores);
-  popup(`<h2>${v.phase==='sum'?'پایان دور':'پایان بازی'}</h2><table><tr><th>بازیکن</th><th>این دور</th><th>کل</th></tr>${names.map((n,i)=>`<tr class="${scores[i]===best?'win':''}"><td>${n}</td><td>${fa(rp[i])}</td><td><b>${fa(scores[i])}</b></td></tr>`).join('')}</table>${host?'':'<p>منتظر میزبان…</p>'}`,host?(v.phase==='sum'?'دور بعدی':'بازی جدید'):'بستن',()=>host&&act(v.phase==='sum'?'next':'newgame'))}}
+  popup(`<h2>${v.phase==='sum'?'پایان دور':'پایان بازی'}</h2><table><tr><th>بازیکن</th><th>این دور</th><th>کل</th></tr>${names.map((n,i)=>`<tr class="${scores[i]===best?'win':''}"><td>${n}</td><td>${fa(rp[i])}</td><td><b>${fa(scores[i])}</b></td></tr>`).join('')}</table>${host?'':'<p>منتظر میزبان…</p>'}`,host?(v.phase==='sum'?'دور بعدی':'بازی جدید'):'بستن',()=>host&&act(v.phase==='sum'?'next':'newgame'));
+  if(v.phase!=='sum'){const x=document.createElement('button');x.textContent='صفحه اصلی';x.style.marginInlineStart='8px';x.onclick=async()=>{await act('leave');leave()};$('box').append(x);if(!host)$('ok').remove()}}}
 const draw0=render;
 render=function(){if(!V||!hands)return;draw0();
  const left=V.turnDeadline?Math.max(0,(V.turnDeadline-Date.now())/1000):0;
@@ -426,7 +428,7 @@ tap=function(c){if(!V)return;if(V.phase==='pass'&&!V.passed[V.me]){if(sel.includ
 legal=h=>V?h.filter(c=>V.legal.includes(c.id)):h;
 $('act').onclick=()=>{if(sel.length===3)act('pass',{ids:sel.map(c=>c.id)})};
 function waiting(){const host=V.host===V.me,full=V.names.every(n=>n);$('home').style.display='';
- view(`<h2>اتاق</h2><div class="code">${clean(V.room)}</div><div class="seats">${[0,1,2,3].map(i=>V.names[i]?`<div class="slot">${face(i)}<b>${clean(V.names[i])}</b></div>`:'<div class="slot"><div>؟</div>منتظر…</div>').join('')}</div>${host?`<button class="main" id="st" ${full?'':'disabled'}>شروع بازی</button><button id="fill">شروع با ربات</button>`:'<small>منتظر شروع میزبان…</small>'}<button id="bk">خروج</button>`);
+ view(`<h2>اتاق</h2><div class="code" style="letter-spacing:0;direction:rtl">${V.room.replace(/[<>&]/g,'')}</div><div class="seats">${[0,1,2,3].map(i=>V.names[i]?`<div class="slot">${face(i)}<b>${clean(V.names[i])}</b></div>`:'<div class="slot"><div>؟</div>منتظر…</div>').join('')}</div>${host?`<button class="main" id="st" ${full?'':'disabled'}>شروع بازی</button><button id="fill">شروع با ربات</button>`:'<small>منتظر شروع میزبان…</small>'}<button id="bk">خروج</button>`);
  if(host){on('st',()=>act('start'));on('fill',()=>act('startBots'))}on('bk',async()=>{await act('leave');leave()})}
 const code=()=>String(100000+Math.random()*900000|0);
 lobby=function(){names[0]=me.n;view(`<h1>بیدل</h1><div class="slot">${face(me.a)}<b>${me.n}</b></div><button class="main" id="quick">بازی با ربات</button><button id="make">ساخت اتاق</button><button id="join">اتاق‌ها و ورود با کد</button><button id="prof">پروفایل</button><button id="set">تنظیمات</button>`);
@@ -439,22 +441,46 @@ if(me.n){lobby();const inv=new URLSearchParams(location.search).get('room')||LS.
 
 /* ---- chat, end vote, bot replacement, leaderboard ---- */
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const chatb=document.createElement('button');chatb.id='chatb';chatb.textContent='گفتگو';$('table').append(chatb);
 const ctl=document.createElement('span');ctl.id='ctl';$('close').before(ctl);
-const rel=s=>(s-V.me+4)%4,who=m=>esc(m.name??V.names[m.seat??m.p]??'');
-const logHtml=()=>(V.chat||[]).map(m=>`<div><b>${who(m)}:</b> ${esc(m.text)}</div>`).join('');
-chatb.onclick=()=>{popup(`<h2>گفتگو</h2><div id="log">${logHtml()}</div><div class="q">${['سلام','آفرین','موفق باشی','عجله کن'].map(t=>`<button data-q="${t}">${t}</button>`).join('')}</div><input id="msg" maxlength="120" placeholder="پیام…" aria-label="پیام"><button id="send">ارسال</button> `,'بستن',()=>{});
- document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>act('chat',{text:b.dataset.q}));on('send',()=>{const t=$('msg').value.trim();if(t){act('chat',{text:t});$('msg').value=''}})};
 function ask(v){popup(`<h2>${esc(v.names[v.endReq.by])} می‌خواهد بازی تمام شود</h2><button id="no">مخالفم</button> `,'موافقم',()=>act('voteEnd',{approve:true}));on('no',()=>{$('pop').classList.remove('open');act('voteEnd',{approve:false})})}
-function extras(old,v){const a=v.chat||[],b=old?.chat||[];
- if(old&&a.length&&JSON.stringify(a[a.length-1])!==JSON.stringify(b[b.length-1])){const m=a[a.length-1],seat=m.seat??m.p??v.names.indexOf(m.name);if($('log'))$('log').innerHTML=logHtml();else if(seat>=0)say(rel(seat),m.text)}
- const req=v.endReq;if(req&&req.by!==v.me&&req.votes[v.me]===null&&!old?.endReq)setTimeout(()=>V?.endReq&&ask(V),0);if(!req&&old?.endReq)$('pop').classList.remove('open');
+function extras(old,v){const req=v.endReq;if(req&&req.by!==v.me&&req.votes[v.me]===null&&!old?.endReq)setTimeout(()=>V?.endReq&&ask(V),0);if(!req&&old?.endReq)$('pop').classList.remove('open');
  ctl.innerHTML='';const add=(t,f)=>{const x=document.createElement('button');x.textContent=t;x.onclick=()=>{open(false);f()};ctl.append(x)};
  if(['pass','reveal','play','sum'].includes(v.phase)){if(!req)add('درخواست پایان بازی',()=>act('requestEnd'));else if(req.by===v.me)add('لغو درخواست پایان',()=>act('cancelEnd'));else add('رأی به پایان',()=>ask(V))}
  if(v.host===v.me)v.names.forEach((n,i)=>{if(i!==v.me&&n&&!v.bot[i]&&!v.on[i]){add('ربات به جای '+n,()=>act('bot',{seat:i}));if(old?.on[i])toast(n+' قطع شد؛ از ⚙ می‌توانی ربات جایگزین کنی')}})}
 async function board(){view('<h2>رتبه‌بندی</h2><div id="lb">در حال دریافت…</div><button id="bk">برگشت</button>');on('bk',lobby);const r=await api('leaderboard'),box=$('lb');if(!box)return;
  box.innerHTML=r.players?.length?r.players.slice(0,20).map((p,i)=>`<div>${fa(i+1)}. ${esc(p.name)} — ${fa(p.wins||0)} برد از ${fa(p.games||0)}</div>`).join(''):'هنوز بازی ثبت نشده'}
 const lobby0=lobby;lobby=function(){lobby0();const x=document.createElement('button');x.textContent='رتبه‌بندی';x.onclick=board;$('set').before(x)};
+if($('quick'))lobby();
+
+/* ---- one rooms page: create a named room or join an open one ---- */
+let poll=0;
+const rooms=async function(){view('<h2>اتاق‌ها</h2><input id="cd" maxlength="20" placeholder="اسم اتاق جدید" aria-label="اسم اتاق"><button class="main" id="ok2">ساخت اتاق</button><h2>اتاق‌های منتظر بازیکن</h2><div id="rl" class="seats">در حال دریافت…</div><button id="bk">برگشت</button>');
+ on('bk',()=>{clearInterval(poll);lobby()});on('ok2',async()=>{const n=$('cd').value.trim().replace(/\s+/g,' ');if(n.length<3)return toast('اسم اتاق حداقل ۳ حرف باشد');await enter(n)});
+ const load=async()=>{if(!$('rl')||rid){clearInterval(poll);return}const r=await api('rooms'),box=$('rl');if(!box||!r.rooms)return;box.textContent=r.rooms.length?'':'هنوز اتاقی ساخته نشده';
+  r.rooms.slice(0,20).forEach(x=>{const b=document.createElement('button');b.textContent=x.code+' · '+fa(x.players)+' از ۴';b.onclick=()=>enter(x.code);box.append(b)})};
+ clearInterval(poll);load();poll=setInterval(load,4000)};
+const lobby1=lobby;lobby=function(){clearInterval(poll);lobby1();$('make').remove();const j=$('join');j.textContent='بازی آنلاین (اتاق‌ها)';j.onclick=()=>rooms()};
+if($('quick'))lobby();
+
+let ct=0;
+const rooms0=rooms;
+const lobbyChat=async()=>{const box=$('gc');if(!box||rid){clearInterval(ct);return}const r=await api('lobby-chat');if(!r.messages||!$('gc'))return;const html=r.messages.map(m=>`<div><b>${esc(m.name)}:</b> ${esc(m.text)}</div>`).join('')||'هنوز پیامی نیست';if($('gc').innerHTML!==html){$('gc').innerHTML=html;$('gc').scrollTop=1e6}};
+const roomsChat=async()=>{await rooms0();$('bk').insertAdjacentHTML('beforebegin','<h2>گفتگوی لابی</h2><div id="gc"></div><input id="gm" maxlength="120" placeholder="پیام…" aria-label="پیام"><button id="gs">ارسال</button>');
+ const send=async()=>{const t=$('gm').value.trim();if(!t||!await auth())return;const r=await api('lobby-chat',{pid,token,text:t});if(!r.error){$('gm').value='';lobbyChat()}};
+ on('gs',send);$('gm').onkeydown=e=>{if(e.key==='Enter')send()};clearInterval(ct);lobbyChat();ct=setInterval(lobbyChat,4000)};
+const lobby2=lobby;lobby=function(){clearInterval(ct);lobby2();$('join').onclick=roomsChat};
+if($('quick'))lobby();
+
+let hb=false,hbHand=-1;
+function effects(old,v){const tr=v.trick;if(hbHand!==v.handNo){hbHand=v.handNo;hb=!old&&v.pts.some(x=>x)}
+ if(!old)return;
+ if(v.phase==='play'&&!hb&&tr.some(t=>(t.c/13|0)===3)){hb=true;fx('دل باز شد ♥')}
+ if(tr.length===4&&old.trick.length===3){const w=(v.tw-v.me+4)%4,q=tr.some(t=>t.c===36);
+  setTimeout(()=>{const[x,y]=from(w);[...$('trick').children].forEach(e=>e.animate({translate:['0 0',`${x}px ${y}px`],scale:[1,.4],opacity:[1,0]},{duration:420,easing:'ease-in',fill:'forwards'}));flick();
+   if(q){fx('بی‌بی پیک!');sad=w;render();say((w+1)%4,'نوش جان! 😄');setTimeout(()=>{sad=-1;if(V)render()},2400)}},600)}
+ if((v.phase==='sum'||v.phase==='over')&&old.phase==='play'&&v.sum?.moon>=0)fx('شلیک ماه! 🌙',true)}
+setInterval(()=>{if(V&&(V.phase==='pass'&&!V.passed[V.me])&&V.turnDeadline){const s=Math.ceil((V.turnDeadline-Date.now())/1000);if(s>=0)hint('سه کارت به '+names[[1,3,2][V.dir]||0]+' بده — '+fa(s)+' ثانیه')}},1000);
+const lobby3=lobby;lobby=function(){looks=[];lobby3()};
 if($('quick'))lobby();
 })();
 </script></body></html>
