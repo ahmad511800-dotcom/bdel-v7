@@ -1,6 +1,6 @@
 /* Bidel PWA shell cache. Game API and live SSE are never cached. */
-const CACHE_NAME = 'bidel-shell-v7-portrait-table-fix-2';
-const APP_SHELL = ['/', '/index.html', '/scorekeeper.html', '/manifest.json', '/icon.svg'];
+const CACHE_NAME = 'bidel-shell-v7-chat-reveal-1-ui4';
+const APP_SHELL = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', event => {
   event.waitUntil(
