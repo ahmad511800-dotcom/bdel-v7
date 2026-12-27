@@ -1,4 +1,4 @@
-<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>بیدل | بازی با ربات‌ها</title>
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>بیدل | بازی با ربات‌ها</title><link rel="manifest" href="/manifest.json"><link rel="icon" href="/icon.svg"><link rel="apple-touch-icon" href="/icon.svg"><meta name="theme-color" content="#081d42">
 <meta name="claude:search" content="بازی ورق بیدل (Hearts) به فارسی با سه حریف ربات. زمینه قرمز نقش‌دار، چهره‌ها و کارت‌های مصور، پاس سه کارت، امتیاز تا ۱۰۰ و تنظیم نمای افقی یا عمودی.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap">
 <style>
@@ -196,6 +196,31 @@ button:active{transform:translateY(1px);filter:brightness(1.08)}
 #box .q{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-bottom:8px}
 #ctl{display:contents}
 #gc{width:100%;max-width:320px;height:130px;flex:none;overflow:auto;text-align:right;font-size:13px;padding:8px;border:1px solid var(--gold);border-radius:14px;background:#0005}
+
+#home{justify-content:flex-start;gap:0;padding:10px;background:radial-gradient(circle at 50% 18%,#ffd97a33,#0000 45%),linear-gradient(#0000,var(--shade)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='%23e4bd6a' stroke-opacity='.16'%3E%3Cpath d='M32 2Q38 26 62 32Q38 38 32 62Q26 38 2 32Q26 26 32 2Z'/%3E%3Ccircle cx='32' cy='32' r='9'/%3E%3Ccircle cx='0' cy='0' r='13'/%3E%3Ccircle cx='64' cy='64' r='13'/%3E%3C/svg%3E"),var(--deep)}
+.hero{flex:none;position:relative;width:240px;height:150px;margin-top:auto;--cw:62px;direction:ltr}
+.hero .card{left:89px;top:6px;transform-origin:50% 150%}
+.hero b{position:absolute;left:0;right:0;bottom:-6px;text-align:center;font-size:52px;line-height:1.2;font-weight:900;color:#ffe29a;text-shadow:0 3px 0 #6b3d00,0 6px 14px #000,0 0 26px #ffb52e}
+.panel{flex:none;width:100%;max-width:350px;margin:14px 0 auto;padding:22px 16px 16px;display:flex;flex-direction:column;align-items:center;gap:10px;position:relative;border-radius:26px;border:2px solid var(--gold);background:linear-gradient(160deg,var(--mid),var(--deep) 75%);box-shadow:0 0 0 5px var(--deep),0 0 0 6px #e4bd6a88,0 18px 40px #000c,inset 0 0 30px #0006}
+.panel:before{content:'♠  ♥  ♣  ♦';white-space:pre;position:absolute;top:-13px;padding:0 16px;border-radius:99px;background:var(--deep);border:2px solid var(--gold);color:#ffe29a;font-size:13px;line-height:22px}
+#home .panel>button,#home #rl>button{width:100%;min-width:0;display:flex;align-items:center;justify-content:center;gap:8px;padding:11px;border-radius:14px;box-shadow:0 4px 0 #0007,inset 0 1px 0 #fff4;font-size:15px}
+#home .panel>button:active{translate:0 3px;box-shadow:0 1px 0 #0007}
+#quick:before{content:'▶'}#join:before{content:'♣'}#prof:before{content:'☻'}#set:before{content:'⚙'}
+#home input{width:100%;background:#0007;box-shadow:inset 0 3px 8px #000a}
+.panel h2{font-size:18px;text-shadow:0 2px 6px #000}
+.panel>.slot{width:150px;background:none;border:0;font-size:16px}
+.panel>.slot svg{width:96px;border:3px solid var(--gold);box-shadow:0 0 22px #ffc93c88}
+#rl.seats{display:flex;flex-direction:column;width:100%;gap:8px}
+#rl button{justify-content:space-between!important}#rl button:before{content:'♠';color:#ffe29a}
+.slot{background:linear-gradient(#0003,#0008)}
+#gc{max-width:none}
+.panel .seats:not(#rl){grid-template-columns:repeat(2,120px)}
+.land #home .hero{display:none}
+.land .panel{max-width:600px;flex-direction:row;flex-wrap:wrap;justify-content:center;margin-block:auto;padding:18px 14px 10px;gap:8px}
+.land .panel>h2,.land .panel>.slot,.land .panel>.seats,.land .panel>.code,.land .panel>.avs,.land .panel>small,.land .panel>#gc{flex-basis:100%;justify-content:center}
+.land #home .panel>button,.land #home .panel>input{width:calc(50% - 8px)}
+.land .panel .seats:not(#rl){grid-template-columns:repeat(4,100px)}
+.land .panel>.slot{width:auto;flex-direction:row;justify-content:center}.land #home .panel>.slot svg{width:44px}
 </style></head><body><div id="safe"><main id="stage">
 <header><span id="info"></span><button id="gear" aria-label="تنظیمات">⚙</button></header>
 <div id="table"><div class="seat" id="s0"></div><div class="seat" id="s1"></div><div class="seat" id="s2"></div><div class="seat" id="s3"></div><div id="trick"></div><button id="last">دست قبل</button></div>
@@ -481,6 +506,49 @@ function effects(old,v){const tr=v.trick;if(hbHand!==v.handNo){hbHand=v.handNo;h
  if((v.phase==='sum'||v.phase==='over')&&old.phase==='play'&&v.sum?.moon>=0)fx('شلیک ماه! 🌙',true)}
 setInterval(()=>{if(V&&(V.phase==='pass'&&!V.passed[V.me])&&V.turnDeadline){const s=Math.ceil((V.turnDeadline-Date.now())/1000);if(s>=0)hint('سه کارت به '+names[[1,3,2][V.dir]||0]+' بده — '+fa(s)+' ثانیه')}},1000);
 const lobby3=lobby;lobby=function(){looks=[];lobby3()};
+if($('quick'))lobby();
+
+/* ---- optional account ---- */
+function account(mode){const reg=mode==='register';view(`<h2>${reg?'ثبت‌نام':'ورود به حساب'}</h2><input id="un" maxlength="10" placeholder="نام کاربری" aria-label="نام کاربری" autocomplete="username"><input id="pw" type="password" maxlength="72" placeholder="رمز (حداقل ۶)" aria-label="رمز" autocomplete="${reg?'new-password':'current-password'}">${reg?'<input id="pw2" type="password" maxlength="72" placeholder="تکرار رمز" aria-label="تکرار رمز"><small>رمز فراموش‌شده قابل بازیابی نیست</small>':''}<button class="main" id="go2">${reg?'ثبت‌نام':'ورود'}</button><button id="bk">برگشت</button>`);
+ if(reg)$('un').value=me.n;on('bk',()=>me.n?lobby():profile());
+ on('go2',async()=>{const username=$('un').value.trim(),password=$('pw').value;if(reg&&password!==$('pw2').value)return toast('دو رمز یکی نیستند');
+  if(reg){const t=await api('profile',{pid,name:username,avatar:'gold',token});if(t.error)return;token=t.token||token;LS.set('hearts_profile_token',token)}
+  const r=await api(mode,{username,password,pid,token});if(r.error)return;
+  me.n=r.name;LS.set('me',JSON.stringify(me));LS.set('hearts_account',r.name);
+  if(!reg){LS.set('hearts_pid',r.pid);LS.set('hearts_profile_token',r.token);LS.set('hearts_room','');location.reload()}else{toast('ثبت‌نام انجام شد');lobby()}})}
+function logout(){['hearts_pid','hearts_profile_token','hearts_account','hearts_room'].forEach(k=>LS.set(k,''));me.n='';LS.set('me',JSON.stringify(me));location.reload()}
+const addBtn=(before,text,f)=>{const x=document.createElement('button');x.textContent=text;x.onclick=f;$(before).before(x)};
+const lobby4=lobby;lobby=function(){lobby4();if(LS.get('hearts_account'))addBtn('set','خروج از حساب',logout);else{addBtn('set','ثبت‌نام (حفظ آمار)',()=>account('register'));addBtn('set','ورود به حساب',()=>account('login'))}};
+const profile0=profile;profile=function(){profile0();if(!me.n&&!LS.get('hearts_account')){const x=document.createElement('button');x.textContent='حساب دارم، ورود';x.onclick=()=>account('login');$('home').append(x)}};
+if($('quick'))lobby();else if($('nm'))profile();
+
+/* ---- decorated menu screens ---- */
+const hero=()=>`<div class="hero">${[['♣','J'],['♦','Q'],['♠','K'],['♥','A']].map((c,i)=>card({s:c[0],r:c[1]},`transform:rotate(${(i-1.5)*19}deg)`)).join('')}<b>بیدل</b></div>`;
+const view1=view;view=function(x){view1(hero()+`<div class="panel">${x.replace('<h1>بیدل</h1>','')}</div>`)};
+const profile1=profile;profile=function(){profile1();const extra=$('home').querySelector(':scope>button');if(extra)$('home').querySelector('.panel').append(extra)};
+if($('quick'))lobby();else if($('nm'))profile();
+
+/* ---- install, tutorial, late-turn reminder ---- */
+let installEvt=null;
+const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e});
+addEventListener('appinstalled',()=>{installEvt=null;toast('بازی نصب شد')});
+async function install(){if(installEvt){installEvt.prompt();await installEvt.userChoice;installEvt=null;return}
+ const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+ popup(`<h2>نصب بازی</h2><p>${ios?'در Safari دکمه «اشتراک‌گذاری» را بزن و بعد «Add to Home Screen» را انتخاب کن.':'منوی مرورگر (⋮) را باز کن و «Install app» یا «Add to Home screen» را بزن.'}</p>`,'باشه',()=>{})}
+const PAGES=[['هدف بازی','کمترین امتیاز برنده است. هر دل ۱ امتیاز و بی‌بی پیک ۱۳ امتیاز دارد.',[['♥','5'],['♠','Q']]],
+ ['پاس کارت','اول هر دور سه کارت می‌دهی: دور اول راست، دوم چپ، سوم روبه‌رو و دور چهارم بدون پاس.',[['♠','A'],['♠','K'],['♥','A']]],
+ ['شروع و نوبت‌ها','دست اول با ۲ گشنیز شروع می‌شود. باید همان خال را بازی کنی و اگر نداری هر کارتی آزاد است. بالاترین کارتِ خالِ شروع، دست را می‌برد.',[['♣','2'],['♣','J']]],
+ ['محدودیت‌ها','در دست اول دل و بی‌بی پیک نینداز، مگر چاره‌ای نباشد. تا دل باز نشده، با دل شروع نمی‌کنی.',[['♥','K'],['♠','Q']]],
+ ['شلیک ماه و پایان','اگر همه ۲۶ امتیاز را بگیری، تو صفر و بقیه ۲۶ می‌گیرند. وقتی کسی به ۱۰۰ برسد، کمترین امتیاز برنده است؛ اگر مساوی باشد بازی ادامه دارد.',[['♠','Q'],['♥','A'],['♥','K']]]];
+function learn(n=0){const[t,text,cs]=PAGES[n];view(`<h2>${t}</h2><div class="got">${cs.map(c=>card({s:c[0],r:c[1]},'')).join('')}</div><p style="margin:0;line-height:2;font-size:14px;text-align:center">${text}</p><small>${fa(n+1)} از ${fa(PAGES.length)}</small><button class="main" id="nx">${n<PAGES.length-1?'بعدی':'فهمیدم'}</button><button id="bk">${n?'قبلی':'برگشت'}</button>`);
+ on('nx',()=>n<PAGES.length-1?learn(n+1):lobby());on('bk',()=>n?learn(n-1):lobby())}
+let reminded=0;
+setInterval(()=>{if(!V||!V.turnDeadline)return;const mine=(V.phase==='play'&&turn===0)||(V.phase==='pass'&&!V.passed[V.me]);if(document.querySelector('.fly'))return;const left=(V.turnDeadline-Date.now())/1000;
+ if(!mine||left>25||left<=0||reminded===V.turnDeadline)return;reminded=V.turnDeadline;
+ navigator.vibrate?.([220,120,220]);if(AC&&snd.bf){tone(880,.25,.35);setTimeout(()=>tone(1175,.25,.5),180)}toast('هنوز نوبت توست!')},500);
+const lobby5=lobby;lobby=function(){lobby5();addBtn('set','آموزش بازی',()=>learn());if(!standalone())addBtn('set','نصب روی صفحه گوشی',install)};
 if($('quick'))lobby();
 })();
 </script></body></html>
