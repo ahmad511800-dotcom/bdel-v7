@@ -249,6 +249,8 @@ button:active{transform:translateY(1px);filter:brightness(1.08)}
 #home #opts button[aria-pressed=true]{border-color:#ffd23f;box-shadow:0 0 10px #ffc93c}#opts svg{border-radius:10px}
 .land #home #pv{width:80px}
 .slot>svg{width:58px;border-radius:50%}
+.land #s0 svg{display:none!important}.land #s0 b{margin:0!important}.land #s2 b{position:absolute;left:78px;top:12px;margin:0!important}
+.land .seat svg{width:48px!important;height:48px!important}.land .seat s,.land #s2 s{top:24px!important}.land .seat s i{scale:.68!important}
 </style></head><body><div id="safe"><main id="stage">
 <header><span id="info"></span><button id="gear" aria-label="تنظیمات">⚙</button></header>
 <div id="table"><div class="seat" id="s0"></div><div class="seat" id="s1"></div><div class="seat" id="s2"></div><div class="seat" id="s3"></div><div id="trick"></div><button id="last">دست قبل</button></div>
@@ -465,7 +467,7 @@ function update(v){const old=V;V=v;looks=[0,1,2,3].map(i=>v.av?.[v.phase==='lobb
  extras(old,v);effects(old,v);
  const key=v.gameId+v.phase+v.handNo;
  if(v.phase==='pass')hint(v.passed[v.me]?'منتظر پاس بقیه…':'سه کارت برای پاس به '+names[[1,3,2][v.dir]||0]+' انتخاب کن');
- else if(v.phase==='play')hint(turn===0?'نوبت شماست':'نوبت '+names[turn]);
+ else if(v.phase==='play')hint(turn===0?'نوبت شماست':turn<0?'':'نوبت '+names[turn]);
  if(key===lastKey)return;lastKey=key;$('pop').classList.remove('open');
  if(v.phase==='pass')deal();
  if(v.phase==='reveal'&&!v.passSeen[v.me])popup(`<h2>کارت‌هایی که گرفتی</h2><div class="got">${v.received.map(i=>card(C(i),'')).join('')}</div>`,'دیدم',()=>act('passSeen'));
@@ -581,15 +583,16 @@ setInterval(()=>{if(!V||!V.turnDeadline)return;const mine=(V.phase==='play'&&tur
 const lobby5=lobby;lobby=function(){lobby5();addBtn('set','آموزش بازی',()=>learn());if(!standalone())addBtn('set','نصب روی صفحه گوشی',install)};
 if($('quick'))lobby();
 
-function diamond(){const t=$('table'),W=t.clientWidth,H=t.clientHeight;if(!W)return;const land=$('stage').className==='land',a=land?58:74;
- const cx=W/2,cy=H/2-(land?0:6),rx=land?Math.min(W/2-60,H*1.05):W/2-44,ry=land?H/2-a/2-4:Math.min(H/2-a/2-12,rx*1.3);
- let d=$('dm');if(!d){d=document.createElementNS('http://www.w3.org/2000/svg','svg');d.id='dm';t.prepend(d)}
+function diamond(){const t=$('table'),W=t.clientWidth,H=t.clientHeight;if(!W)return;const land=$('stage').className==='land',a=land?48:74;
+ let cx=W/2,cy=H/2-(land?0:6),rx=land?Math.min(W/2-60,H*1.05):W/2-44,ry=land?H/2-a/2-4:Math.min(H/2-a/2-12,rx*1.3);
+ if(land){ry=(H+4)/1.66;cy=24+ry}let d=$('dm');if(!d){d=document.createElementNS('http://www.w3.org/2000/svg','svg');d.id='dm';t.prepend(d)}
  const pts=k=>`${cx},${cy-ry+k*ry/rx} ${cx+rx-k},${cy} ${cx},${cy+ry-k*ry/rx} ${cx-rx+k},${cy}`;
- d.innerHTML=`<polygon points="${pts(0)}" fill="#0004" stroke="#e4bd6a" stroke-width="3" stroke-linejoin="round"/><polygon points="${pts(12)}" fill="none" stroke="#e4bd6a66" stroke-width="1.5"/>`;
+ d.innerHTML=land?`<polyline points="${cx-rx*.1},${cy+ry*.9} ${cx-rx},${cy} ${cx},${cy-ry} ${cx+rx},${cy} ${cx+rx*.1},${cy+ry*.9}" fill="#0003" stroke="#e4bd6a" stroke-width="3" stroke-linejoin="round"/>`:`<polygon points="${pts(0)}" fill="#0004" stroke="#e4bd6a" stroke-width="3" stroke-linejoin="round"/><polygon points="${pts(12)}" fill="none" stroke="#e4bd6a66" stroke-width="1.5"/>`;
  [[cx,cy+ry],[cx+rx,cy],[cx,cy-ry],[cx-rx,cy]].forEach(([x,y],i)=>{const s=$('s'+i);s.style.setProperty('left',x+'px','important');s.style.setProperty('top',(y-a/2)+'px','important')});
  $('trick').style.top=cy+'px';
- const q=$('trick'),w=parseFloat(getComputedStyle(q).getPropertyValue('--cw'))||a,ch=w*1.45,dx=Math.max(0,Math.min(w*.8,rx-a/2-w/2-8)),dy=land?Math.max(0,ry-a/2-ch/2):Math.min(ch*.55,ry-a/2-ch/2-6);
- const at=[[0,dy],[dx,0],[0,-dy],[-dx,0]];if(V)[...q.children].forEach((e,i)=>{const t=trick[i];if(t){e.style.left=at[t.p][0]-w/2+'px';e.style.top=at[t.p][1]-ch/2+'px'}})}
+ if(land){const s=$('s0');s.style.setProperty('top',(H-3)+'px','important')}
+ const q=$('trick');if(land)q.style.setProperty('--cw',Math.max(48,Math.min(68,(H-74)/2.5))+'px');const w=parseFloat(getComputedStyle(q).getPropertyValue('--cw'))||a,ch=w*1.45,dx=Math.max(0,Math.min(w*.8,rx-a/2-w/2-8)),dy=land?Math.max(0,ry-a/2-ch/2):Math.min(ch*.55,ry-a/2-ch/2-6);
+ const at=[[0,dy],[dx,0],[0,-dy],[-dx,0]];if(land){at[0]=[0,H-12-ch/2-cy];at[2]=[0,56+ch/2-cy];at[1]=[w*1.15,8];at[3]=[-w*1.15,8]}if(V)[...q.children].forEach((e,i)=>{const t=trick[i];if(t){e.style.left=at[t.p][0]-w/2+'px';e.style.top=at[t.p][1]-ch/2+'px'}})}
 const renderD=render;render=function(){renderD();diamond()};
 /* ---- avatar builder ---- */
 const AV={sk:['#f8d3b0','#f2c39a','#d9a075','#a9714b'],hc:['#17120f','#4a2a17','#a0522d','#9a9a9a'],bg:['#b98544','#1f8a7a','#2f5fa8','#a3263f'],sh:['#26263a','#7a1f2b','#1d6b52','#e4e0d4']};
