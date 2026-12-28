@@ -547,7 +547,7 @@ function account(mode){const reg=mode==='register';view(`<h2>${reg?'ثبت‌ن�
  on('go2',async()=>{const username=$('un').value.trim(),password=$('pw').value;if(reg&&password!==$('pw2').value)return toast('دو رمز یکی نیستند');
   if(reg){const t=await api('profile',{pid,name:username,avatar:'gold',token});if(t.error)return;token=t.token||token;LS.set('hearts_profile_token',token)}
   const r=await api(mode,{username,password,pid,token});if(r.error)return;
-  me.n=r.name;LS.set('me',JSON.stringify(me));LS.set('hearts_account',r.name);
+  me.n=r.name;if(reg)await api('face',{pid,token,av:me.a});else{const f=await api('face',{pid:r.pid,token:r.token});if(f.av!=null)me.a=f.av}LS.set('me',JSON.stringify(me));LS.set('hearts_account',r.name);
   if(!reg){LS.set('hearts_pid',r.pid);LS.set('hearts_profile_token',r.token);LS.set('hearts_room','');location.reload()}else{toast('ثبت‌نام انجام شد');lobby()}})}
 function logout(){['hearts_pid','hearts_profile_token','hearts_account','hearts_room'].forEach(k=>LS.set(k,''));me.n='';LS.set('me',JSON.stringify(me));location.reload()}
 const addBtn=(before,text,f)=>{const x=document.createElement('button');x.textContent=text;x.onclick=f;$(before).before(x)};
@@ -616,7 +616,7 @@ profile=function(){const v=dec(me.a);let tab=0;looks=[];
   TABS.forEach((n,i)=>{const b=document.createElement('button');b.textContent=n;b.setAttribute('aria-pressed',i===tab);b.onclick=()=>{tab=i;draw()};$('tabs').append(b)});
   const k=KEYS[tab];[0,1,2,3].forEach(i=>{const b=document.createElement('button');b.innerHTML=avatar({...v,[k]:i});b.setAttribute('aria-label',TABS[tab]+' '+fa(i+1));b.setAttribute('aria-pressed',v[k]===i);b.onclick=()=>{v[k]=i;draw()};$('opts').append(b)})};
  draw();on('rnd',()=>{KEYS.forEach(k=>v[k]=Math.random()*4|0);draw()});if($('lg'))on('lg',()=>account('login'));
- on('ok1',()=>{me.n=clean($('nm').value)||'شما';me.a=enc(v);LS.set('me',JSON.stringify(me));lobby()})};
+ on('ok1',()=>{me.n=clean($('nm').value)||'شما';me.a=enc(v);LS.set('me',JSON.stringify(me));if(LS.get('hearts_account'))api('face',{pid,token,av:me.a});lobby()})};
 /* ---- second court style: classic ---- */
 let cstyle=LS.get('cstyle')||'persian';
 function classic(c){const R='#d0142c',B='#1f3f94',G='#eebd2f',K='#111',q=c.r==='Q',k=c.r==='K',sc=c.s==='♥'||c.s==='♦'?R:K,o=`stroke="${K}" stroke-width=".5"`;
@@ -632,5 +632,8 @@ const cs=document.createElement('span');cs.id='cs';cs.innerHTML='<b>طرح شا�
 const paintCs=()=>cs.querySelectorAll('[data-cs]').forEach(b=>b.className=b.dataset.cs===cstyle?'main':'');
 cs.querySelectorAll('[data-cs]').forEach(b=>b.onclick=()=>{cstyle=b.dataset.cs;LS.set('cstyle',cstyle);paintCs();if(V&&V.phase!=='lobby')render()});paintCs();
 if($('quick'))lobby();else if($('nm'))profile();
+
+/* keep a registered player's face the same on every device */
+if(LS.get('hearts_account'))api('face',{pid,token}).then(f=>{if(f.error)return;if(f.av==null)api('face',{pid,token,av:me.a});else if(f.av!==me.a){me.a=f.av;LS.set('me',JSON.stringify(me));if($('quick'))lobby()}});
 })();
 </script></body></html>
