@@ -1,5 +1,5 @@
 /* Bidel PWA shell cache. Game API and live SSE are never cached. */
-const CACHE_NAME = 'bidel-shell-v7-chat-reveal-1-ui10';
+const CACHE_NAME = 'bidel-shell-v7-chat-reveal-1-ui13';
 const APP_SHELL = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', event => {
