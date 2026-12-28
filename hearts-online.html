@@ -251,12 +251,13 @@ button:active{transform:translateY(1px);filter:brightness(1.08)}
 .slot>svg{width:58px;border-radius:50%}
 .land #s0 svg{display:none!important}.land #s0 b{margin:0!important}.land #s2 b{position:absolute;left:78px;top:12px;margin:0!important}
 .land .seat svg{width:48px!important;height:48px!important}.land .seat s,.land #s2 s{top:24px!important}.land .seat s i{scale:.68!important}
+#home [hidden]{display:none!important}#fix{opacity:0;animation:late .3s 6s forwards}@keyframes late{to{opacity:1}}
 </style></head><body><div id="safe"><main id="stage">
 <header><span id="info"></span><button id="gear" aria-label="تنظیمات">⚙</button></header>
 <div id="table"><div class="seat" id="s0"></div><div class="seat" id="s1"></div><div class="seat" id="s2"></div><div class="seat" id="s3"></div><div id="trick"></div><button id="last">دست قبل</button></div>
 <div id="hand"></div>
 <footer><span id="hint" role="status"></span><button id="act" class="main"></button></footer>
-<div id="home"><p>♠ <span style="color:#ff4a5e">♥</span> ♣ <span style="color:#ff4a5e">♦</span></p><h1>بیدل</h1><button class="main" id="go">شروع بازی</button><button id="opt">تنظیمات</button></div>
+<div id="home"><h1>بیدل</h1><p style="font-size:14px;letter-spacing:0">در حال بارگذاری…</p><button id="go" hidden></button><button id="opt" hidden></button><button id="fix" onclick="try{localStorage.removeItem('me');localStorage.removeItem('game');localStorage.removeItem('hearts_room')}catch(e){}location.reload()">بازی باز نشد؟ تلاش دوباره</button></div>
 <div id="fx"></div>
 <div id="pop" role="dialog" aria-modal="true"><section id="box"></section></div>
 <div id="modal"><div><b>تنظیمات</b><button id="port">نمای عمودی</button><button id="land">نمای افقی</button><b>رنگ بازی</b><span class="sw"><button data-t="red" style="--w:#a3172c" aria-label="قرمز"></button><button data-t="blue" style="--w:#1d55a0" aria-label="آبی"></button><button data-t="green" style="--w:#137a5b" aria-label="سبز"></button><button data-t="purple" style="--w:#692a94" aria-label="بنفش"></button></span><b>صدا</b><button id="bm"></button><button id="bf"></button><b>پشت کارت</b><span class="lv"><button data-k="0">ترمه</button><button data-k="1">کاشی</button><button data-k="2">انار</button></span><button id="menu">صفحه اصلی</button><button id="new">بازی جدید</button><button id="close">بستن</button></div></div>
@@ -360,7 +361,7 @@ function court(c){if(ART.includes(artKey(c)))return `<img class="art" src="/card
  return `<svg viewBox="0 0 102 180" preserveAspectRatio="none" aria-hidden="true"><rect width="102" height="180" fill="#f8edcf"/><path d="M0 0h102v180H0z" fill="${ink}" opacity=".055"/><g>${half}</g><g transform="rotate(180 51 90)">${half}</g><path d="M4 90h94" stroke="${accent}" stroke-width="2"/><circle cx="51" cy="90" r="5" fill="#f8edcf" stroke="${accent}" stroke-width="2"/></svg>`
 }
 let looks=[],sad=-1;
-function face(i){const frown=sad===i;const F=[['#b98544','#222','m'],['#c4532f','#2b1a10','m'],['#1f8a7a','#4a2415','f'],['#2f5fa8','#14100e','b']][looks[i]??i],[bg,h,t]=F;
+function face(i){const frown=sad===i;const F=[['#b98544','#222','m'],['#c4532f','#2b1a10','m'],['#1f8a7a','#4a2415','f'],['#2f5fa8','#14100e','b']][(looks[i]??i)%4],[bg,h,t]=F;
 return `<svg viewBox="0 0 60 60"><path fill="${bg}" d="M0 0H60V60H0z"/>${t==='f'?`<path fill="${h}" d="M12 52Q8 8 30 8Q52 8 48 52Z"/>`:''}<path fill="#26263a" d="M8 60Q10 43 30 43Q50 43 52 60Z"/><path fill="#e6ae83" d="M25 36h10v11q-5 4-10 0z"/><ellipse cx="30" cy="28" rx="13" ry="15" fill="#f2c39a"/><path fill="${h}" d="${t==='f'?'M17 27Q17 11 31 12Q44 13 43 28Q36 17 17 27Z':'M16 28Q12 9 31 9Q48 10 44 28Q41 17 33 18Q22 20 16 28Z'}"/><path stroke="${h}" stroke-width="1.6" fill="none" d="M21 24h6M33 24h6"/><path stroke="#1c120c" stroke-width="3" stroke-linecap="round" d="M24 28h.1M36 28h.1"/><path fill="none" stroke="#a84a3c" stroke-width="1.5" d="${frown?'M26 39q4-4 8 0':'M26 37q4 3 8 0'}"/>${t==='m'?`<path fill="${h}" d="M22 36q4-5 8-2 4-3 8 2-4-1-8 0-4-1-8 0"/>`:''}${t==='b'?`<path fill="${h}" opacity=".8" d="M17 30Q19 45 30 45Q41 45 43 30Q38 41 30 40Q22 41 17 30Z"/>`:''}${t==='f'?'<g fill="none" stroke="#8a6a20"><circle cx="24" cy="28" r="4.5"/><circle cx="36" cy="28" r="4.5"/><path d="M28.500 28h3"/></g>':''}</svg>`}
 function card(c,style,cls=''){const corner=`${c.r}<br>${c.s}`,mid='JQK'.includes(c.r)?court(c):c.r==='A'?`<em class="ace" style="left:50%;top:50%">${c.s}</em>`:PIP[c.r].split(' ').map(x=>{const[l,t]=x.split(',');return `<em style="left:${l}%;top:${t}%">${c.s}</em>`}).join('');
 return `<div class="card ${c.s==='♥'||c.s==='♦'?'red':''} ${cls}" style="${style}">${mid}<span>${corner}</span><span class="br">${corner}</span></div>`}
