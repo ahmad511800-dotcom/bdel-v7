@@ -252,6 +252,7 @@ button:active{transform:translateY(1px);filter:brightness(1.08)}
 .land #s0 svg{display:none!important}.land #s0 b{margin:0!important}.land #s2 b{position:absolute;left:78px;top:12px;margin:0!important}
 .land .seat svg{width:48px!important;height:48px!important}.land .seat s,.land #s2 s{top:24px!important}.land .seat s i{scale:.68!important}
 #home [hidden]{display:none!important}#fix{opacity:0;animation:late .3s 6s forwards}@keyframes late{to{opacity:1}}
+*{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea{-webkit-user-select:text;user-select:text}
 </style></head><body><div id="safe"><main id="stage">
 <header><span id="info"></span><button id="gear" aria-label="تنظیمات">⚙</button></header>
 <div id="table"><div class="seat" id="s0"></div><div class="seat" id="s1"></div><div class="seat" id="s2"></div><div class="seat" id="s3"></div><div id="trick"></div><button id="last">دست قبل</button></div>
@@ -430,7 +431,7 @@ function view(h){$('home').innerHTML=h;$('home').scrollTop=0}
 const on=(id,f)=>$(id).onclick=f;
 function profile(){view(`<h1>بیدل</h1><h2>پروفایل تو</h2><input id="nm" maxlength="10" placeholder="اسمت" aria-label="اسم" value="${me.n}"><div class="avs">${[0,1,2,3].map(i=>`<button data-a="${i}" aria-pressed="${i===me.a}" aria-label="آواتار ${fa(i+1)}">${face(i)}</button>`).join('')}</div><button class="main" id="ok1">ادامه</button>`);
  document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{me.a=+b.dataset.a;me.n=clean($('nm').value);profile()});
- on('ok1',()=>{me.n=clean($('nm').value)||'شما';try{localStorage.setItem('me',JSON.stringify(me))}catch(e){}lobby()})}
+ on('ok1',()=>{me.n=clean($('nm').value)||'مهمان '+(10+Math.random()*90|0);try{localStorage.setItem('me',JSON.stringify(me))}catch(e){}lobby()})}
 function lobby(){clearInterval(wt);names[0]=me.n;view(`<h1>بیدل</h1><div class="slot">${face(me.a)}<b>${me.n}</b></div>${saved?'<button class="main" id="cont">ادامه بازی قبلی</button>':''}<button class="main" id="quick">بازی سریع</button><button id="make">ساخت اتاق خصوصی</button><button id="join">ورود با کد</button><button id="prof">پروفایل</button><button id="set">تنظیمات</button>`);
  if(saved)on('cont',play0);on('quick',()=>room());on('make',()=>room(String(1000+Math.random()*9000|0)));on('join',joinView);on('prof',profile);on('set',()=>open(true))}
 function joinView(){view(`<h2>ورود با کد</h2><input id="cd" inputmode="numeric" maxlength="4" placeholder="کد ۴ رقمی" aria-label="کد اتاق"><button class="main" id="ok2">ورود</button><button id="bk">برگشت</button>`);
@@ -616,7 +617,7 @@ profile=function(){const v=dec(me.a);let tab=0;looks=[];
   TABS.forEach((n,i)=>{const b=document.createElement('button');b.textContent=n;b.setAttribute('aria-pressed',i===tab);b.onclick=()=>{tab=i;draw()};$('tabs').append(b)});
   const k=KEYS[tab];[0,1,2,3].forEach(i=>{const b=document.createElement('button');b.innerHTML=avatar({...v,[k]:i});b.setAttribute('aria-label',TABS[tab]+' '+fa(i+1));b.setAttribute('aria-pressed',v[k]===i);b.onclick=()=>{v[k]=i;draw()};$('opts').append(b)})};
  draw();on('rnd',()=>{KEYS.forEach(k=>v[k]=Math.random()*4|0);draw()});if($('lg'))on('lg',()=>account('login'));
- on('ok1',()=>{me.n=clean($('nm').value)||'شما';me.a=enc(v);LS.set('me',JSON.stringify(me));if(LS.get('hearts_account'))api('face',{pid,token,av:me.a});lobby()})};
+ on('ok1',()=>{me.n=clean($('nm').value)||'مهمان '+(10+Math.random()*90|0);me.a=enc(v);LS.set('me',JSON.stringify(me));if(LS.get('hearts_account'))api('face',{pid,token,av:me.a});lobby()})};
 /* ---- second court style: classic ---- */
 let cstyle=LS.get('cstyle')||'persian';
 function classic(c){const R='#d0142c',B='#1f3f94',G='#eebd2f',K='#111',q=c.r==='Q',k=c.r==='K',sc=c.s==='♥'||c.s==='♦'?R:K,o=`stroke="${K}" stroke-width=".5"`;
